@@ -15,7 +15,7 @@
 
     <h2>Add a Job Application</h2>
 
-    <form>
+    <form method="POST" action="{{ url_for('home') }}">
         <label for="company">Company Name:</label>
         <input type="text" id="company" name="company" required>
 
@@ -52,8 +52,21 @@
                 <th>Notes</th>
             </tr>
         </thead>
-        <tbody>
-        </tbody>
+<tbody>
+    {% for application in applications %}
+    <tr>
+        <td>{{ application.company }}</td>
+        <td>{{ application.position }}</td>
+        <td>{{ application.date }}</td>
+        <td>{{ application.status }}</td>
+        <td>{{ application.notes }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="5">No applications added yet.</td>
+    </tr>
+    {% endfor %}
+</tbody>
     </table>
 
 </body>

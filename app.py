@@ -49,5 +49,51 @@ def home():
     return render_template("index.html", applications=applications)
 
 
+# Edit an existing job application
+@app.route("/edit/<application_id>", methods=["GET", "POST"])
+def edit_application(application_id):
+    applications = load_applications()
+
+    for application in applications:
+        if application["id"] == application_id:
+
+            if request.method == "POST":
+                updated_fields = {
+                    "company": request.form.get("company", "").strip(),
+                    "position": request.form.get("position", "").strip(),
+                    "date": request.form.get("date", ""),
+                    "status": request.form.get("status", ""),
+                    "notes": request.form.get("notes", "").strip()
+                }
+
+                if not all(updated_fields[field] for field in
+                           ["company", "position", "date", "status"]):
+                    abort(400, "Please complete all required fields.")
+
+                application.update(updated_fields)
+                save_applications(applications)
+
+                return redirect(url_for("home"))
+
+            return render_template("edit.html", application=application)
+
+    abort(404, "Application not found.")
+
+
+# Delete an existing job application
+@app.route("/delete/<application_id>", methods=["POST"])
+def delete_application(application_id):
+    applications = load_applications()
+
+    for application in applications:
+        if application["id"] == application_id:
+            applications.remove(application)
+            save_applications(applications)
+
+            return redirect(url_for("home"))
+
+    abort(404, "Application not found.")
+
+
 if __name__ == "__main__":
     app.run(debug=True)

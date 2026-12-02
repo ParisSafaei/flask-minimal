@@ -1,19 +1,15 @@
-
 /* General page styling */
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f6f9;
-    color: #263345;
     max-width: 1100px;
     margin: 40px auto;
     padding: 20px;
+    color: #333;
 }
 
-/* Headings */
 h1 {
     color: #243b53;
-    font-size: 32px;
-    margin-bottom: 10px;
 }
 
 h2 {
@@ -22,51 +18,49 @@ h2 {
 }
 
 p {
-    color: #62748a;
+    color: #555;
 }
 
-/* Job application form */
+/* Application form */
 form {
     background-color: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     gap: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* Form labels */
 label {
     font-weight: bold;
-    font-size: 14px;
 }
 
-/* Form input fields */
-input, select, textarea {
+input,
+select,
+textarea {
+    width: 100%;
     padding: 12px;
     border: 1px solid #ccd5df;
     border-radius: 6px;
-    font-size: 15px;
-    font-family: inherit;
     box-sizing: border-box;
-    width: 100%;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
 }
 
 textarea {
     resize: vertical;
 }
 
-/* Add Application button */
+/* Main buttons */
 button {
     background-color: #334e68;
     color: white;
+    padding: 12px;
     border: none;
-    padding: 14px;
     border-radius: 6px;
-    font-size: 15px;
     cursor: pointer;
-    margin-top: 10px;
+    font-size: 15px;
 }
 
 button:hover {
@@ -79,13 +73,13 @@ table {
     border-collapse: collapse;
     background-color: white;
     margin-top: 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-th, td {
-    padding: 14px;
+th,
+td {
+    padding: 12px;
     text-align: left;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #ddd;
 }
 
 th {
@@ -94,5 +88,59 @@ th {
 }
 
 tr:hover {
-    background-color: #f1f5f9;
+    background-color: #f0f4f8;
+}
+
+/* Edit and delete actions */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-button {
+    background-color: #334e68;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.edit-button:hover {
+    background-color: #243b53;
+}
+
+/* Remove regular form styling from delete form */
+.delete-form {
+    background: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    display: inline;
+}
+
+.delete-button {
+    background-color: #c0392b;
+    color: white;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.delete-button:hover {
+    background-color: #962d22;
+}
+
+/* Cancel button on editing page */
+.cancel-button {
+    background-color: #e2e8f0;
+    color: #334e68;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.cancel-button:hover {
+    background-color: #cbd5e1;
 }
